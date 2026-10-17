@@ -68,7 +68,7 @@ git commit -m "Changes"
 git push
 ```
 
-## Git Fetch (Fetch or Get Updated data from Github)
+## Git Pull (Fetch or Get Updated data from Github)
 Review changes before committing:
 ```powershell
 git pull
