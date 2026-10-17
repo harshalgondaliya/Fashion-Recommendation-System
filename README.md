@@ -74,7 +74,5 @@ git push
 ## Git Fetch
 Review changes before committing:
 ```powershell
-git add .
-git commit -m "Changes"
-git push
+git pull
 ```
