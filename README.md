@@ -63,7 +63,7 @@ git diff
 8. now i connect to harshal's repo
 
 
-## Git Push
+## Git Push (UPDATE)
 Review changes before committing:
 ```powershell
 git add .
@@ -71,7 +71,7 @@ git commit -m "Changes"
 git push
 ```
 
-## Git Fetch
+## Git Fetch (ACCESS)
 Review changes before committing:
 ```powershell
 git pull
