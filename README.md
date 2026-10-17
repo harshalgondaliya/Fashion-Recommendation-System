@@ -1,3 +1,12 @@
-# Fashion-Recommendation-System
-AI Based
-# First Demo
+# Fashion Recommendation System
+AI-based fashion recommendation system.
+
+## First Demo
+
+### GitHub Upload Commands
+Run the following commands in PowerShell to commit and push your changes:
+
+```powershell
+git add .
+git commit -m "Running Updates"
+git push
