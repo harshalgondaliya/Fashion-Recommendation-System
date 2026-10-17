@@ -27,3 +27,9 @@ Thumbs.db
 *.pth
 *.onnx
 data/private/
+/data/raw/*
+!/data/raw/fashion/
+/data/raw/fashion/*
+!/data/raw/fashion/images/
+!/data/raw/fashion/images/**
+/data/processed/
