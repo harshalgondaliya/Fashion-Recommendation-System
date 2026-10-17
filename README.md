@@ -60,3 +60,4 @@ git diff
 5. Frontend showroom experience.
 6. Automated testing, load testing and fault handling.
 7. GitHub Actions CI/CD and AWS EC2 deployment.
+8. now i connect to harshal's repo
