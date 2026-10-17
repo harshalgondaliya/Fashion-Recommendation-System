@@ -61,3 +61,20 @@ git diff
 6. Automated testing, load testing and fault handling.
 7. GitHub Actions CI/CD and AWS EC2 deployment.
 8. now i connect to harshal's repo
+
+
+## Git Push
+Review changes before committing:
+```powershell
+git add .
+git commit -m "Changes"
+git push
+```
+
+## Git Fetch
+Review changes before committing:
+```powershell
+git add .
+git commit -m "Changes"
+git push
+```
