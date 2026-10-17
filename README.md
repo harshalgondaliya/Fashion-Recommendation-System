@@ -63,7 +63,7 @@ git diff
 8. now i connect to harshal's repo
 
 
-## Git Push (UPDATE)
+## Git Push (Send the data to Github)
 Review changes before committing:
 ```powershell
 git add .
@@ -71,7 +71,7 @@ git commit -m "Changes"
 git push
 ```
 
-## Git Fetch (ACCESS)
+## Git Fetch (Fetch or Get Updated data from Github)
 Review changes before committing:
 ```powershell
 git pull
