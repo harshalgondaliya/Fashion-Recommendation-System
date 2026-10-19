@@ -1,0 +1,5 @@
+Stage 2 inspection completed.
+Fashion styles.csv found: True
+H&M articles.csv found: True
+H&M transactions available: False
+Fashion and H&M product IDs were kept separate.

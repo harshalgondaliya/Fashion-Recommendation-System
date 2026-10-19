@@ -1,0 +1,24 @@
+{
+  "evaluation_method": "customer-date basket proxy; one seed, remaining items as targets",
+  "test_date": "2018-09-24",
+  "top_k": 5,
+  "candidate_article_count": 300,
+  "training_baskets": 7794,
+  "test_baskets": 1372,
+  "evaluated_baskets": 1372,
+  "min_support": 0.0005,
+  "rules_before_lift_filter": 1654,
+  "rules_saved": 1295,
+  "precision_at_k": 0.05670553935860058,
+  "recall_at_k": 0.1897493521218011,
+  "f1_at_k": 0.0822749003507021,
+  "hit_rate_at_k": 0.2587463556851312,
+  "ndcg_at_k": 0.14996458362059287,
+  "limitations": [
+    "Only the first 200,000 source rows were sampled.",
+    "The sample covers a short early date range.",
+    "Customer-date groups are proxies, not confirmed checkout baskets.",
+    "Only the 300 most frequent training-period articles were considered.",
+    "Metrics are preliminary and should not be reported as production performance."
+  ]
+}
