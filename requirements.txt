@@ -7,4 +7,10 @@ redis==5.2.1
 pika==1.3.2
 pytest==8.3.4
 httpx==0.28.1
+pandas
+matplotlib
+scikit-learn
 mlxtend
+ipython
+ipykernel
+jupyter

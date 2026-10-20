@@ -1,75 +1,80 @@
-# AI-Powered Fashion Recommendation and Smart Outfit Builder
+# Fashion Recommendation System
 
-A student project for fashion showroom catalogue browsing and explainable outfit recommendations.
+An AI-powered fashion recommendation project using product metadata, association rules, hybrid ranking, and outfit recommendations.
 
-## Project Progress
+## Requirements
 
-### Stage 1: Backend Foundation ✅
-- Created the FastAPI application.
-- Added root (`/`) and health (`/health`) endpoints.
-- Added interactive API documentation (`/docs`).
-- Created initial automated API smoke tests.
-
-### Stage 2: Dataset Preparation and Initial ML ✅
-- Cleaned the H&M article catalogue.
-- Cleaned the Fashion Product Images catalogue (approximately 44,000 images).
-- Prepared a sample of 200,000 H&M transaction rows.
-- Trained the initial Apriori model.
-- Generated 1,295 association rules and preliminary evaluation metrics.
-
-*Note: The ML results are preliminary. The two datasets have different product IDs and must not be joined without a valid mapping.*
-
-### Stage 3: Hybrid Recommendation Engine ⏳
-- Improve ML evaluation.
-- Combine Apriori rules with category and colour compatibility.
-- Include popularity, recency, and customer behaviour where available.
-- Add cold-start recommendations and explainable results.
-
-### Stage 4: System Design and Backend Integration ⏳
-- PostgreSQL models, migrations, and catalogue APIs.
-- Integrate the recommendation engine with FastAPI.
-- Redis caching and rate limiting.
-- RabbitMQ workers and persistent job status.
-- Logging, error handling, and API testing.
-
-### Stage 5: Frontend Showroom Experience ⏳
-- Build the product browsing interface.
-- Display recommended products and compatible outfits.
-- Connect the frontend to the backend.
-- Show recommendation explanations.
-
-### Stage 6: Testing and Deployment ⏳
-- Automated and load testing.
-- Docker configuration and fault handling.
-- GitHub Actions CI/CD.
-- AWS EC2 deployment.
-
-## Prerequisites
 - Python 3.12 recommended
 - Git
-- Docker Desktop with Docker Compose
-- VS Code
+- VS Code with Python and Jupyter extensions
 
-## Local Environment
-Copy `.env.example` to `.env` if it does not already exist.
-Never commit `.env` or secrets.
+## Setup on Windows
 
-## Run with Docker
+Run these commands from the repository root:
+
 ```powershell
-docker compose config
-docker compose up --build -d
-docker compose ps
-```
-## Git Push (Send the data to Github)
-Review changes before committing:
-```powershell
-git add .
-git commit -m "Changes"
-git push
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Git Pull (Fetch or Get Updated data from Github)
-Review changes before committing:
+If Python 3.12 is unavailable, install it or use another supported Python version.
+
+## Tests
+
 ```powershell
-git pull
+python -m pytest -q
+```
+
+## Outfit recommendations
+
+```powershell
+python ml/recommend_outfits.py --article-id 0351484002 --top-k 10
+```
+
+Use an article ID present in the processed H&M catalogue.
+
+## Jupyter notebook
+
+Open notebooks/Fashion_Recommendation_Viva.ipynb in VS Code and select the project's .venv kernel.
+
+```powershell
+python -m jupyter lab notebooks/Fashion_Recommendation_Viva.ipynb
+```
+
+The notebook uses shared project modules. Training and evaluation cells may take longer when enabled.
+
+## Optional Fashion Product Images dataset
+
+Keep large datasets outside Git. Configure alternate dataset paths with:
+
+```powershell
+$env:FASHION_DATA_DIR = "C:\path\to\fashion\raw"
+$env:FASHION_CLEAN_OUTPUT = "C:\path\to\fashion\processed\styles_clean.csv"
+```
+
+Never commit credentials, .env files, private datasets, or large raw image collections.
+
+## API
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
+```
+
+API documentation: http://127.0.0.1:8000/docs
+
+## Data notes
+
+- H&M catalogue and transactions are separate from Fashion Product Images.
+- Do not join product IDs across datasets without a verified mapping.
+- Customer-date baskets are proxies when actual order IDs are unavailable.
+- Offline recommendation metrics do not independently measure outfit aesthetics or user satisfaction.
+
+## Git checks
+
+```powershell
+git status --short
+git diff --check
+git diff --cached --check
 ```

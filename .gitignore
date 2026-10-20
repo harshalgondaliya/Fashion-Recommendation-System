@@ -33,3 +33,7 @@ data/private/
 !/data/raw/fashion/images/
 !/data/raw/fashion/images/**
 /data/processed/
+
+/# Fashion datasets are stored outside this repository
+data/raw/fashion/
+data/processed/fashion/

@@ -1,0 +1,28 @@
+{
+  "validation_date": "2018-09-23",
+  "reserved_final_test_date": "2018-09-24",
+  "selection_metric": "NDCG@10, tie-break Hit Rate@10 then Recall@10",
+  "best_validation_configuration": {
+    "category_weight": 0.0,
+    "colour_weight": 0.0,
+    "popularity_weight": 0.5,
+    "k": 10,
+    "validation_date": "2018-09-23",
+    "reserved_test_date": "2018-09-24",
+    "validation_baskets": 2459,
+    "queries": 7106,
+    "candidate_count": 300,
+    "rules_count": 1389,
+    "precision@5": NaN,
+    "recall@5": NaN,
+    "f1@5": NaN,
+    "hit_rate@5": NaN,
+    "ndcg@5": NaN,
+    "precision@10": 0.07088376020264565,
+    "recall@10": 0.32296119694796865,
+    "f1@10": 0.10835159453813598,
+    "hit_rate@10": 0.528989586265128,
+    "ndcg@10": 0.23137766910069382
+  },
+  "warning": "Validation results are for tuning only. Evaluate the chosen weights once on the reserved final test date."
+}

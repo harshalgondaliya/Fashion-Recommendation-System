@@ -269,7 +269,7 @@ def main():
                 ),
             )
 
-        if method == "hybrid":
+        if method in ("hybrid", "hybrid_tuned"):
             seed_product = product_info.get(seed_id, {})
             seed_group = outfit_group(
                 seed_product.get("product_type_name", ""),
@@ -304,29 +304,21 @@ def main():
                 if association.get((seed_id, item), 0.0) <= 0
             ]
 
-            learned.sort(
-                key=lambda item: (
-                    -features(item)[0],
-                    -features(item)[1],
-                    -features(item)[2],
-                    -features(item)[3],
-                    item,
-                )
-            )
-            fallback.sort(
-                key=lambda item: (
-                    -features(item)[1],
-                    -features(item)[2],
-                    -features(item)[3],
-                    item,
-                )
-            )
+            if method == "hybrid_tuned":
+                max_assoc = max(association.values(), default=1.0) or 1.0
+                learned.sort(key=lambda item: (-(features(item)[0] / max_assoc + 0.5 * features(item)[3]), item))
+            else:
+                learned.sort(key=lambda item: (-features(item)[0], -features(item)[1], -features(item)[2], -features(item)[3], item))
+            if method == "hybrid_tuned":
+                fallback.sort(key=lambda item: (-0.5 * features(item)[3], item))
+            else:
+                fallback.sort(key=lambda item: (-features(item)[1], -features(item)[2], -features(item)[3], item))
 
             return learned + fallback
 
         raise ValueError(f"Unknown method: {method}")
 
-    methods = ["popularity", "apriori", "hybrid"]
+    methods = ["popularity", "apriori", "hybrid", "hybrid_tuned"]
     accumulators = {
         (method, k): {
             "precision": [],

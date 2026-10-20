@@ -1,11 +1,24 @@
 from pathlib import Path
 from datetime import datetime
+import os
 import pandas as pd
 
-ROOT = Path(".")
-FASHION_RAW = ROOT / "data/raw/fashion"
+# Resolve paths from the project location, not the terminal's working directory.
+ROOT = Path(__file__).resolve().parents[1]
+
+# Optional Fashion dataset locations can be configured with environment variables.
+# Defaults are portable paths inside the project.
+FASHION_RAW = Path(
+    os.environ.get("FASHION_DATA_DIR", str(ROOT / "data/raw/fashion"))
+).expanduser()
+FASHION_OUT = Path(
+    os.environ.get(
+        "FASHION_CLEAN_OUTPUT",
+        str(ROOT / "data/processed/fashion/styles_clean.csv")
+    )
+).expanduser()
+
 HM_RAW = ROOT / "data/raw/hm"
-FASHION_OUT = ROOT / "data/processed/fashion/styles_clean.csv"
 HM_OUT = ROOT / "data/processed/hm/articles_clean.csv"
 TX_OUT = ROOT / "data/processed/hm/transactions_sample.csv"
 
@@ -98,7 +111,7 @@ fashion_images = None
 if styles is None:
     print("\nFASHION CATALOGUE NOT FOUND.")
     print(f"Expected styles.csv under: {FASHION_RAW.resolve()}")
-    print("Extract the dataset into data/raw/fashion/ and rerun.")
+    print("Optional: set FASHION_DATA_DIR to the folder containing styles.csv.")
 else:
     fashion_df = clean_catalogue(
         styles,
@@ -178,4 +191,3 @@ print("\n" + "=" * 60)
 print("STAGE 2 INSPECTION FINISHED")
 print(f"Summary: {report}")
 print("=" * 60)
-

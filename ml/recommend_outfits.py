@@ -17,6 +17,7 @@ NEUTRAL_COLORS = {
 }
 
 COMPLEMENTARY_TYPES = {
+    "swimwear": {"swimwear", "shoe", "outerwear", "accessory"},
     "top": {"bottom", "shoe", "outerwear", "accessory"},
     "bottom": {"top", "shoe", "outerwear", "accessory"},
     "dress": {"shoe", "outerwear", "accessory"},
@@ -27,7 +28,15 @@ COMPLEMENTARY_TYPES = {
 
 
 def outfit_group(product_type, product_group):
-    text = f"{product_type} {product_group}".lower()
+    product_type_lower = str(product_type).strip().lower()
+    product_group_lower = str(product_group).strip().lower()
+    text = f"{product_type_lower} {product_group_lower}"
+
+    if product_group_lower == "swimwear" or any(
+        x in product_type_lower
+        for x in ["swimwear", "bikini", "swimsuit"]
+    ):
+        return "swimwear"
 
     if any(x in text for x in ["dress", "dungaree"]):
         return "dress"
@@ -36,7 +45,7 @@ def outfit_group(product_type, product_group):
     ]):
         return "shoe"
     if any(x in text for x in [
-        "trouser", "jean", "skirt", "short", "legging"
+        "trouser", "jean", "skirt", "short", "legging", "bottom", "swimwear"
     ]):
         return "bottom"
     if any(x in text for x in [
@@ -225,7 +234,10 @@ def main():
                 product["product_group_name"],
             )
 
-            if group in COMPLEMENTARY_TYPES.get(seed_group, set()):
+            if seed_group == "swimwear":
+                if group == "swimwear":
+                    candidate_ids.add(article_id)
+            elif group in COMPLEMENTARY_TYPES.get(seed_group, set()):
                 candidate_ids.add(article_id)
 
             if len(candidate_ids) >= max(args.top_k * 10, 100):
@@ -246,7 +258,9 @@ def main():
         if group == "other":
             continue
 
-        if group == seed_group:
+        if seed_group == "swimwear" and group == "swimwear":
+            category_score = 1.0
+        elif group == seed_group:
             category_score = 0.15
         elif group in COMPLEMENTARY_TYPES.get(seed_group, set()):
             category_score = 1.0
